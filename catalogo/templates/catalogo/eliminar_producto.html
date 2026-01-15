@@ -1,0 +1,29 @@
+{% extends 'catalogo/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card border-danger shadow">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">¿Estás seguro?</h4>
+            </div>
+            <div class="card-body text-center">
+                <p class="fs-5">Estás a punto de eliminar el producto:</p>
+                <h3 class="fw-bold mb-4">{{ producto.nombre }}</h3>
+                
+                <div class="alert alert-warning">
+                    <small>Esta acción no se puede deshacer.</small>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-block">
+                        <button type="submit" class="btn btn-danger btn-lg">Sí, Eliminar</button>
+                        <a href="{% url 'lista_productos' %}" class="btn btn-secondary btn-lg">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

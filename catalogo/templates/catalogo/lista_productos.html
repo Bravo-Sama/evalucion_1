@@ -1,0 +1,86 @@
+{% extends 'catalogo/base.html' %} 
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-6">Listado de Productos</h1>
+    <div>
+        <a href="{% url 'lista_categorias' %}" class="btn btn-info text-white me-2">
+            ⚙ Categorías
+        </a>
+        <a href="{% url 'crear_producto' %}" class="btn btn-primary">
+            + Nuevo Producto
+        </a>
+    </div>
+</div>
+
+<div class="card p-3 mb-4 shadow-sm border-0">
+    <form method="get" class="row g-2 align-items-center">
+        <div class="col-md-6">
+            <input type="text" name="q" class="form-control" placeholder="🔍 Buscar producto..." value="{{ query|default:'' }}">
+        </div>
+        <div class="col-md-4">
+            <select name="categoria" class="form-select">
+                <option value="">Todas las categorías</option>
+                {% for cat in categorias %}
+                    <option value="{{ cat.id }}" {% if categoria_seleccionada == cat.id %}selected{% endif %}>
+                        {{ cat.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-dark w-100">Filtrar</button>
+        </div>
+    </form>
+</div>
+
+<div class="row">
+    {% for producto in productos %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5 class="card-title text-primary">{{ producto.nombre }}</h5>
+                    {% if producto.marca %}
+                        <small class="text-muted text-uppercase fw-bold">{{ producto.marca }}</small>
+                    {% endif %}
+                </div>
+                
+                <h6 class="card-subtitle mb-2 text-muted">{{ producto.categoria.nombre }}</h6>
+                
+                <div class="my-3">
+                    <span class="fs-3 fw-bold text-dark">${{ producto.precio }}</span>
+                    <div class="badge bg-light text-dark border mt-1">Stock: {{ producto.stock }}</div>
+                </div>
+
+                {% if producto.detalles_extra.all %}
+                <div class="bg-light p-2 rounded small mb-3">
+                    {% for detalle in producto.detalles_extra.all|slice:":2" %}
+                        <div><strong>{{ detalle.clave }}:</strong> {{ detalle.valor }}</div>
+                    {% endfor %}
+                    {% if producto.detalles_extra.count > 2 %}
+                        <small class="text-muted">... ver más en detalle</small>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+                    <a href="{% url 'ver_producto' producto.pk %}" class="btn btn-sm btn-info text-white">Ver</a>
+                    
+                    <a href="{% url 'editar_producto' producto.pk %}" class="btn btn-sm btn-outline-warning">Editar</a>
+                    <a href="{% url 'eliminar_producto' producto.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center mt-5">
+        <div class="alert alert-warning">
+            <h4>😕 No encontramos productos</h4>
+            <p>Prueba con otro filtro o agrega uno nuevo.</p>
+            <a href="{% url 'lista_productos' %}" class="btn btn-outline-dark mt-2">Limpiar búsqueda</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

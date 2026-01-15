@@ -1,0 +1,29 @@
+{% extends 'catalogo/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card border-danger shadow">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">⚠ Eliminar Categoría</h5>
+            </div>
+            <div class="card-body text-center p-5">
+                <p class="fs-5">Estás a punto de borrar la categoría:</p>
+                <h2 class="fw-bold mb-4">{{ categoria.nombre }}</h2>
+                
+                <div class="alert alert-warning">
+                    <small>Cuidado: Si borras esta categoría, los productos asociados podrían quedar sin categoría o borrarse.</small>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-block">
+                        <button type="submit" class="btn btn-danger btn-lg px-4">Sí, Eliminar</button>
+                        <a href="{% url 'lista_categorias' %}" class="btn btn-secondary btn-lg px-4">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
